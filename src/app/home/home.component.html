@@ -1,0 +1,86 @@
+<!-- Carousel Section -->
+<carousel>
+    <slide>
+        <img src="assets/images/hero1.jpg" alt="first slide" style="display: block; width: 100%;">
+    </slide>
+    <slide>
+        <img src="assets/images/hero2.jpg" alt="second slide" style="display: block; width: 100%;">
+    </slide>
+    <slide>
+        <img src="assets/images/hero3.jpg" alt="third slide" style="display: block; width: 100%;">
+    </slide>
+</carousel>
+
+<section class="featured">
+    <div class="d-flex justify-content-center pt-4">
+        <h1>Welcome to the shop!</h1>
+    </div>
+</section>
+
+<section class="products-section py-5">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h2>Trending Food</h2>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div *ngIf="isLoading" class="text-center">
+            <p>Loading products...</p>
+        </div>
+
+        <!-- Products -->
+        <div *ngIf="!isLoading" class="row">
+            <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let product of products">
+                <div class="product-card" [routerLink]="['/shop', product.id]" style="cursor: pointer;">
+                    <img [src]="product.pictureUrl" class="product-image">
+                    <h5 class="product-name">{{ product.name }}</h5>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-5">
+            <div class="row mb-4">
+                <div class="col-12 text-center">
+                    <h2>Top Rated Food</h2>
+                </div>
+            </div>
+            <div *ngIf="!isLoading" class="row">
+                <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let product of TopRatedProducts">
+                    <div class="product-card" [routerLink]="['/shop', product.id]" style="cursor: pointer;">
+                        <img [src]="product.pictureUrl" class="product-image">
+                        <h5 class="product-name">{{ product.name }}</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-body-tertiary text-center mt-5 text-lg-start">
+        <div class="container p-4">
+            <div class="row">
+                <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+                    <h5 class="text-uppercase ">Footer text</h5>
+                    <p class="text-warning">
+                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iste atque ea quis
+                        molestias. Fugiat pariatur maxime quis culpa corporis vitae repudiandae aliquam
+                        voluptatem veniam, est atque cumque eum delectus sint!
+                    </p>
+                </div>
+                <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+                    <h5 class="text-uppercase ">Footer text</h5>
+                    <p class="text-warning" >
+                        Lorem ipsum dolor sit amet consectetur, adipisicing elit. Iste atque ea quis
+                        molestias. Fugiat pariatur maxime quis culpa corporis vitae repudiandae aliquam
+                        voluptatem veniam, est atque cumque eum delectus sint!
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center p-3 bg-sucess ">
+            © 2020 Copyright:
+            <a class="text-body" href="">MDBootstrap.com</a>
+        </div>
+    </footer>
+</section>

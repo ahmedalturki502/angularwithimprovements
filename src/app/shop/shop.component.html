@@ -1,0 +1,73 @@
+<div class="container mt-5">
+    <div class="row">
+        <!-- LEFT SIDEBAR - Filtering -->
+        <section class="col-3">
+            <!-- SORT - Always show -->
+            <h5 class="text-warning ml-3 mt-3 mb-4">Sort</h5>
+            <select class="custom-select mb-4" (change)="onSortSelected($any($event.target).value)">
+                <option *ngFor="let sort of sortOptions" 
+                    [selected]="shopParams.sort === sort.value"
+                    [value]="sort.value">
+                    {{sort.name}}
+                </option>
+            </select>
+
+            <!-- BRANDS -->
+            <h5 class="text-warning ml-3">Brands</h5>
+            <ul class="list-group mb-3">
+                <li class="list-group-item" *ngIf="!brands || brands.length === 0">
+                    Loading brands...
+                </li>
+                <li class="list-group-item" *ngFor="let brand of brands"
+                    [class.active]="brand.id === shopParams.brandId" [value]="brand.id"
+                    (click)="onBrandSelected(brand.id)">
+                    {{brand.name}}
+                </li>
+            </ul>
+
+            <!-- TYPES -->
+            <h5 class="text-warning ml-3">Types</h5>
+            <ul class="list-group my-3">
+                <li class="list-group-item" *ngIf="!types || types.length === 0">
+                    Loading types...
+                </li>
+                <li class="list-group-item" *ngFor="let type of types"
+                    [class.active]="type.id === shopParams.typeId" [value]="type.id"
+                    (click)="onTypeSelected(type.id)">
+                    {{type.name}}
+                </li>
+            </ul>
+        </section>
+
+        <!-- RIGHT SECTION - Products -->
+        <section class="col-9">
+     
+
+            <!-- FILTERED PRODUCTS (using ShopService) -->
+            <div class="row" *ngIf="products && products.length > 0">
+                <div class="col-4 mb-4" *ngFor="let product of products">
+                    <app-product-item [product]="product"></app-product-item>
+                </div>
+            </div>
+
+            <!-- FALLBACK: SIMPLE PRODUCTS (using axios) -->
+            <div *ngIf="!products || products.length === 0">
+                <h5 class="text-center mb-4">All Products</h5>
+                <div *ngIf="!isLoading" class="row">
+                    <div class="col-lg-3 col-md-4 col-sm-6 mb-4" *ngFor="let product of simpleProducts">
+                        <div class="product-card" [routerLink]="['/shop', product.id]" style="cursor: pointer;">
+                            <img [src]="product.pictureUrl" class="product-image">
+                            <h5 class="product-name text-center">{{ product.name }}</h5>
+                       <h5 class="product-price text-center">{{ product.price }} LE</h5>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="isLoading" class="text-center">
+                    <p>Loading products...</p>
+                </div>
+            </div>
+
+         
+        </section>
+    </div>
+</div>
